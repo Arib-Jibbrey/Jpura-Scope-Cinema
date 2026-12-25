@@ -1,0 +1,429 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+
+/**
+ *
+ * @author sadus
+ */
+
+import java.awt.*;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+import javax.swing.*;
+import javax.swing.plaf.basic.BasicButtonUI;
+import theatre.DBcon;
+
+public class SeatSelection extends javax.swing.JFrame {
+    int bookingId;
+    int customerId;
+    int showId;
+    String firstName;
+    String lastName;
+    String regNo;
+    String phoneNo;
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SeatSelection.class.getName());
+    
+    JButton[][] seats = new JButton[5][10];
+    ArrayList<String> selectedSeats = new ArrayList<>();
+    DefaultListModel<String> listModel = new DefaultListModel<>();
+    Set<String> bookedSeats = new HashSet<>();
+    JList<String> lstSelectedSeats = new JList<>(listModel);
+    Color availableColor = new Color(57,38,83);
+    Color selectedColor = new Color(168,85,247);
+    Color bookedColor = new Color(89,48,79);
+
+    /**
+     * Creates new form SeatSelection
+     */
+    public SeatSelection(int customerId,String firstName,String lastName,String regNo,String phoneNo,int showId) {
+        
+       initComponents();
+       this.customerId=customerId;
+       this.firstName = firstName;
+       this.lastName = lastName;
+       this.regNo = regNo;
+       this.phoneNo = phoneNo;
+       this.showId=showId;
+       setLocationRelativeTo(null);
+        
+       seatPanel.setLayout(new GridLayout(5,10 , 40, 30));        
+       seatPanel.setBorder(BorderFactory.createEmptyBorder(15,65, 0, 20));
+
+       createSeats();
+       loadBookedSeats();
+
+    }
+    
+    private void createSeats() {
+
+        for (int i = 0; i < 5; i++) {
+
+            for (int j = 0; j < 10; j++) {
+
+                String seatName ="" + (char)('E' - i) + (j + 1);
+
+                seats[i][j] = new RoundedGlowButton(seatName);
+                seats[i][j].setText(seatName);
+                seats[i][j].setFont(new Font("Arial", Font.PLAIN, 10));                
+                seats[i][j].setBackground(availableColor);
+                seats[i][j].setPreferredSize(new Dimension(60, 40));
+                seats[i][j].setForeground(Color.WHITE);
+                
+                seatPanel.add(seats[i][j]);
+
+                seats[i][j].addActionListener(e -> {
+
+                    JButton clickedSeat = (JButton) e.getSource();
+                    String clickedSeatName = clickedSeat.getText();
+
+
+                    //CHECK BOOked SEATS
+                    if (bookedSeats.contains(clickedSeatName)) {
+                        JOptionPane.showMessageDialog(this,"This seat is already booked!");
+                        return;
+                    }
+                    
+                    // SELECT OR DESELECT
+                    if (selectedSeats.contains(clickedSeatName)) {
+                        
+                        selectedSeats.remove(clickedSeatName);
+                        listModel.removeElement(clickedSeatName);
+                        clickedSeat.setBackground(availableColor);
+
+                    } else {
+
+                        selectedSeats.add(clickedSeatName);
+                        listModel.addElement(clickedSeatName);
+                        clickedSeat.setBackground(selectedColor);
+                    }
+
+                });
+
+            }
+        }
+
+        seatPanel.revalidate();
+        seatPanel.repaint();
+    }
+    
+   
+public void loadBookedSeats() {
+
+    bookedSeats.clear();
+
+    String sql = "SELECT seat_number FROM bookings WHERE show_id = ?";
+
+    try (Connection con = DBcon.getConnection();
+         PreparedStatement pst = con.prepareStatement(sql)) {
+
+        pst.setInt(1, showId);
+        ResultSet rs = pst.executeQuery();
+
+        while (rs.next()) {
+
+            String seatList = rs.getString("seat_number");
+
+            // Separate the seats stored in one database row
+            for (String seatName : seatList.split(",")) {
+
+                seatName = seatName.trim();
+                bookedSeats.add(seatName);
+                int rowIndex = 'E' - seatName.charAt(0);
+                int columnIndex = Integer.parseInt(seatName.substring(1)) - 1;
+
+                if (rowIndex >= 0 && rowIndex < 5 && columnIndex >= 0 && columnIndex < 10) {
+
+                    seats[rowIndex][columnIndex].setBackground(bookedColor);
+                    seats[rowIndex][columnIndex].setEnabled(false);
+                }
+            }
+        }
+
+    } catch (SQLException | NumberFormatException ex) {
+
+        JOptionPane.showMessageDialog(this,"Database Error: " + ex.getMessage());
+    }
+}
+
+
+ 
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        pnlTop = new javax.swing.JPanel();
+        lblScreen = new javax.swing.JLabel();
+        pnlBottom = new javax.swing.JPanel();
+        btnProceed = new javax.swing.JButton();
+        pnlAvailable = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        pnlSelected = new javax.swing.JPanel();
+        pnlBooked = new javax.swing.JPanel();
+        pnlBackground = new javax.swing.JPanel();
+        seatPanel = new javax.swing.JPanel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("J'Pura Scope ");
+        setResizable(false);
+
+        pnlTop.setBackground(new java.awt.Color(0, 0, 51));
+        pnlTop.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+
+        lblScreen.setFont(new java.awt.Font("Sitka Text", 1, 36)); // NOI18N
+        lblScreen.setForeground(new java.awt.Color(255, 204, 255));
+        lblScreen.setText("THEATRE SCREEN");
+
+        javax.swing.GroupLayout pnlTopLayout = new javax.swing.GroupLayout(pnlTop);
+        pnlTop.setLayout(pnlTopLayout);
+        pnlTopLayout.setHorizontalGroup(
+            pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTopLayout.createSequentialGroup()
+                .addGap(388, 388, 388)
+                .addComponent(lblScreen)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlTopLayout.setVerticalGroup(
+            pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTopLayout.createSequentialGroup()
+                .addContainerGap(33, Short.MAX_VALUE)
+                .addComponent(lblScreen, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
+        );
+
+        pnlBottom.setBackground(new java.awt.Color(0, 0, 51));
+
+        btnProceed.setBackground(new java.awt.Color(153, 204, 255));
+        btnProceed.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnProceed.setForeground(new java.awt.Color(0, 0, 51));
+        btnProceed.setText("PROCEED");
+        btnProceed.addActionListener(this::btnProceedActionPerformed);
+
+        pnlAvailable.setBackground(new java.awt.Color(57, 38, 83));
+        pnlAvailable.setPreferredSize(new java.awt.Dimension(44, 44));
+
+        javax.swing.GroupLayout pnlAvailableLayout = new javax.swing.GroupLayout(pnlAvailable);
+        pnlAvailable.setLayout(pnlAvailableLayout);
+        pnlAvailableLayout.setHorizontalGroup(
+            pnlAvailableLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 44, Short.MAX_VALUE)
+        );
+        pnlAvailableLayout.setVerticalGroup(
+            pnlAvailableLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 44, Short.MAX_VALUE)
+        );
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(204, 204, 204));
+        jLabel3.setText("AVAILABLE");
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(204, 204, 204));
+        jLabel4.setText("SELECTED");
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(204, 204, 204));
+        jLabel5.setText("BOOKED");
+
+        pnlSelected.setBackground(new java.awt.Color(168, 85, 247));
+        pnlSelected.setPreferredSize(new java.awt.Dimension(44, 44));
+
+        javax.swing.GroupLayout pnlSelectedLayout = new javax.swing.GroupLayout(pnlSelected);
+        pnlSelected.setLayout(pnlSelectedLayout);
+        pnlSelectedLayout.setHorizontalGroup(
+            pnlSelectedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 44, Short.MAX_VALUE)
+        );
+        pnlSelectedLayout.setVerticalGroup(
+            pnlSelectedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 44, Short.MAX_VALUE)
+        );
+
+        pnlBooked.setBackground(new java.awt.Color(89, 48, 79));
+        pnlBooked.setPreferredSize(new java.awt.Dimension(44, 44));
+
+        javax.swing.GroupLayout pnlBookedLayout = new javax.swing.GroupLayout(pnlBooked);
+        pnlBooked.setLayout(pnlBookedLayout);
+        pnlBookedLayout.setHorizontalGroup(
+            pnlBookedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 44, Short.MAX_VALUE)
+        );
+        pnlBookedLayout.setVerticalGroup(
+            pnlBookedLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 44, Short.MAX_VALUE)
+        );
+
+        javax.swing.GroupLayout pnlBottomLayout = new javax.swing.GroupLayout(pnlBottom);
+        pnlBottom.setLayout(pnlBottomLayout);
+        pnlBottomLayout.setHorizontalGroup(
+            pnlBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBottomLayout.createSequentialGroup()
+                .addGap(325, 325, 325)
+                .addGroup(pnlBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBottomLayout.createSequentialGroup()
+                        .addComponent(pnlAvailable, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(16, 16, 16)))
+                .addGap(33, 33, 33)
+                .addGroup(pnlBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel4)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBottomLayout.createSequentialGroup()
+                        .addComponent(pnlSelected, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)))
+                .addGap(33, 33, 33)
+                .addGroup(pnlBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5)
+                    .addGroup(pnlBottomLayout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addComponent(pnlBooked, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(71, 71, 71)
+                        .addComponent(btnProceed)))
+                .addContainerGap(340, Short.MAX_VALUE))
+        );
+        pnlBottomLayout.setVerticalGroup(
+            pnlBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBottomLayout.createSequentialGroup()
+                .addContainerGap(54, Short.MAX_VALUE)
+                .addGroup(pnlBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBottomLayout.createSequentialGroup()
+                        .addComponent(pnlAvailable, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel3))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBottomLayout.createSequentialGroup()
+                        .addComponent(pnlSelected, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel4))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBottomLayout.createSequentialGroup()
+                        .addGroup(pnlBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(pnlBooked, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnProceed))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel5)))
+                .addGap(43, 43, 43))
+        );
+
+        pnlBackground.setBackground(new java.awt.Color(0, 0, 51));
+        pnlBackground.setForeground(new java.awt.Color(0, 0, 51));
+
+        seatPanel.setBackground(new java.awt.Color(0, 0, 51));
+        seatPanel.setEnabled(false);
+
+        javax.swing.GroupLayout seatPanelLayout = new javax.swing.GroupLayout(seatPanel);
+        seatPanel.setLayout(seatPanelLayout);
+        seatPanelLayout.setHorizontalGroup(
+            seatPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 640, Short.MAX_VALUE)
+        );
+        seatPanelLayout.setVerticalGroup(
+            seatPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 328, Short.MAX_VALUE)
+        );
+
+        javax.swing.GroupLayout pnlBackgroundLayout = new javax.swing.GroupLayout(pnlBackground);
+        pnlBackground.setLayout(pnlBackgroundLayout);
+        pnlBackgroundLayout.setHorizontalGroup(
+            pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(seatPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(128, 128, 128))
+        );
+        pnlBackgroundLayout.setVerticalGroup(
+            pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(seatPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlTop, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlBackground, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlBottom, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pnlTop, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(pnlBottom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnProceedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProceedActionPerformed
+        // TODO add your handling code here:
+    
+    if (selectedSeats.isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,"Please select at least one seat","J'Pura Scope",JOptionPane.INFORMATION_MESSAGE);
+        return;
+    }
+
+        Snacks sn =new Snacks(selectedSeats,this,customerId,firstName,lastName,regNo,phoneNo,showId);
+        sn.setLocationRelativeTo(null);
+        sn.setVisible(true);
+        this.dispose();
+    
+        
+    }//GEN-LAST:event_btnProceedActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new SeatSelection(1,"TEST","STUDENT","FC123456","0771234567",1).setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnProceed;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel lblScreen;
+    private javax.swing.JPanel pnlAvailable;
+    private javax.swing.JPanel pnlBackground;
+    private javax.swing.JPanel pnlBooked;
+    private javax.swing.JPanel pnlBottom;
+    private javax.swing.JPanel pnlSelected;
+    private javax.swing.JPanel pnlTop;
+    private javax.swing.JPanel seatPanel;
+    // End of variables declaration//GEN-END:variables
+}
