@@ -15,7 +15,6 @@ import java.awt.*;
 import java.sql.*;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
-import theatre.DBcon;
 
 
 public class Snacks extends javax.swing.JFrame {
@@ -66,7 +65,7 @@ public class Snacks extends javax.swing.JFrame {
     String sql = "SELECT snack_name, price FROM snacks";
 
     try {
-        Connection con = DBcon.getConnection();
+        Connection con = DbConnection.getConnection();
         PreparedStatement pst = con.prepareStatement(sql);
         ResultSet rs = pst.executeQuery();
 
@@ -104,7 +103,7 @@ public class Snacks extends javax.swing.JFrame {
     double price = 0;
     String sql = "SELECT price FROM shows WHERE show_id = ?";
 
-    try (Connection con = DBcon.getConnection();
+    try (Connection con = DbConnection.getConnection();
          PreparedStatement pst = con.prepareStatement(sql)) {
 
         pst.setInt(1, showId);
@@ -323,7 +322,7 @@ public class Snacks extends javax.swing.JFrame {
         String sql = "SELECT price FROM snacks WHERE snack_name = ?";
 
     try {
-        Connection con = DBcon.getConnection();
+        Connection con = DbConnection.getConnection();
         PreparedStatement pst = con.prepareStatement(sql);
 
         pst.setString(1,name);

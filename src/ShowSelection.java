@@ -11,7 +11,6 @@ import javax.swing.*;
 import java.sql.*;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
-import theatre.DBcon;
 
 public class ShowSelection extends javax.swing.JFrame {
     
@@ -39,7 +38,7 @@ private void loadShows(int movieId) {
                + "FROM shows WHERE movie_id = ? ORDER BY show_date, show_time";
 
     try {
-        Connection con = DBcon.getConnection();
+        Connection con = DbConnection.getConnection();
         PreparedStatement pst = con.prepareStatement(sql);
         pst.setInt(1, movieId);
         ResultSet rs = pst.executeQuery();
@@ -72,7 +71,7 @@ private void loadMovieTitle(int movieId) {
     String sql = "SELECT movie_name FROM movies WHERE movie_id = ?";
 
     try {
-        Connection con = DBcon.getConnection();
+        Connection con = DbConnection.getConnection();
         PreparedStatement pst = con.prepareStatement(sql);
 
         pst.setInt(1, movieId);

@@ -15,7 +15,7 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicButtonUI;
-import theatre.DBcon;
+
 
 public class SeatSelection extends javax.swing.JFrame {
     int bookingId;
@@ -118,7 +118,7 @@ public void loadBookedSeats() {
 
     String sql = "SELECT seat_number FROM bookings WHERE show_id = ?";
 
-    try (Connection con = DBcon.getConnection();
+    try (Connection con = DbConnection.getConnection();
          PreparedStatement pst = con.prepareStatement(sql)) {
 
         pst.setInt(1, showId);

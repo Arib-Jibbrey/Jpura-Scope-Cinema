@@ -8,6 +8,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.JTable;
 import java.sql.ResultSetMetaData;
 
+
 public class EmployeeFunctions {
     
     public static void loadMovies(JTable table) {

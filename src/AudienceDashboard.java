@@ -15,7 +15,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import javax.swing.ImageIcon;
 import java.awt.Image;
-import theatre.DBcon;
+
+
 
 public class AudienceDashboard extends javax.swing.JFrame {
     int[] movieIds = new int[4];
@@ -40,7 +41,7 @@ public class AudienceDashboard extends javax.swing.JFrame {
     
     JLabel[] posterLabels = {lblPoster1, lblPoster2, lblPoster3, lblPoster4};
 
-    try (Connection con = DBcon.getConnection();
+    try (Connection con = DbConnection.getConnection();
          PreparedStatement pst = con.prepareStatement(sql);
          ResultSet rs = pst.executeQuery()) {
 
@@ -68,7 +69,7 @@ private void loadMovieTable() {
     String sql = "SELECT movie_name, release_date, genre, description FROM movies";
 
     try {
-        Connection con = DBcon.getConnection();
+        Connection con = DbConnection.getConnection();
         PreparedStatement pst = con.prepareStatement(sql);
         ResultSet rs = pst.executeQuery();
 
@@ -351,7 +352,7 @@ private void loadMovieTable() {
         String movieName = tblMovieList.getValueAt(row, 0).toString();
 
         try {
-            Connection con = DBcon.getConnection();
+            Connection con = DbConnection.getConnection();
 
             String sql = "SELECT movie_id FROM movies WHERE movie_name = ?";
             PreparedStatement pst = con.prepareStatement(sql);

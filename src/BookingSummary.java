@@ -3,11 +3,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
-import theatre.DBcon;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 import java.sql.ResultSet;
 import java.sql.Statement;
+
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -250,7 +250,7 @@ String customerSQL = "INSERT INTO customerdetails "
             + "(show_id, seat_number, customer_id, payment,reg_no) "
             + "VALUES (?, ?, ?, ?,?)";
 
-    try (Connection con = DBcon.getConnection()) {
+    try (Connection con = DbConnection.getConnection()) {
 
         con.setAutoCommit(false);
 

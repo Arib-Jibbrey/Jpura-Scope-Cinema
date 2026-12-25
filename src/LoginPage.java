@@ -192,6 +192,10 @@ public class LoginPage extends javax.swing.JFrame {
 
     private void studentLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_studentLoginActionPerformed
         // TODO add your handling code here:
+        AudienceDashboard ad= new AudienceDashboard();
+        ad.setVisible(true);
+       
+        
     }//GEN-LAST:event_studentLoginActionPerformed
 
     /**
