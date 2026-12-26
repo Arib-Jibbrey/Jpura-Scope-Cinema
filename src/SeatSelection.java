@@ -112,7 +112,7 @@ public class SeatSelection extends javax.swing.JFrame {
     }
     
    
-public void loadBookedSeats() {
+    public void loadBookedSeats() {
 
     bookedSeats.clear();
 
@@ -148,7 +148,7 @@ public void loadBookedSeats() {
 
         JOptionPane.showMessageDialog(this,"Database Error: " + ex.getMessage());
     }
-}
+    }
 
 
  
@@ -179,7 +179,7 @@ public void loadBookedSeats() {
         setTitle("J'Pura Scope ");
         setResizable(false);
 
-        pnlTop.setBackground(new java.awt.Color(0, 0, 51));
+        pnlTop.setBackground(new java.awt.Color(12, 12, 66));
         pnlTop.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
 
         lblScreen.setFont(new java.awt.Font("Sitka Text", 1, 36)); // NOI18N
@@ -203,7 +203,7 @@ public void loadBookedSeats() {
                 .addGap(15, 15, 15))
         );
 
-        pnlBottom.setBackground(new java.awt.Color(0, 0, 51));
+        pnlBottom.setBackground(new java.awt.Color(12, 12, 66));
 
         btnProceed.setBackground(new java.awt.Color(153, 204, 255));
         btnProceed.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -314,10 +314,10 @@ public void loadBookedSeats() {
                 .addGap(43, 43, 43))
         );
 
-        pnlBackground.setBackground(new java.awt.Color(0, 0, 51));
+        pnlBackground.setBackground(new java.awt.Color(12, 12, 66));
         pnlBackground.setForeground(new java.awt.Color(0, 0, 51));
 
-        seatPanel.setBackground(new java.awt.Color(0, 0, 51));
+        seatPanel.setBackground(new java.awt.Color(12, 12, 66));
         seatPanel.setEnabled(false);
 
         javax.swing.GroupLayout seatPanelLayout = new javax.swing.GroupLayout(seatPanel);

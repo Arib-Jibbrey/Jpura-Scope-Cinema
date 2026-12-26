@@ -19,6 +19,7 @@ public class AdminPage extends javax.swing.JFrame {
      */
     public AdminPage() {
         initComponents();
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         EmployeeFunctions.loadMovies(adminMoviesTable);
         EmployeeFunctions.loadShows(adminShowsTable);
         EmployeeFunctions.loadSnacks(adminSnacksTable);
@@ -51,9 +52,9 @@ public class AdminPage extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         txtMovieDescription = new javax.swing.JTextArea();
         addMovies = new javax.swing.JButton();
-        txtMovieGenre = new javax.swing.JTextField();
         txtPosterURL = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
+        txtMovieGenre1 = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         adminMoviesTable = new javax.swing.JTable();
         jLabel8 = new javax.swing.JLabel();
@@ -87,8 +88,12 @@ public class AdminPage extends javax.swing.JFrame {
         adminDeleteSnack = new javax.swing.JButton();
         updateShowsButton = new javax.swing.JButton();
         updateSnacksButton = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
+
+        jScrollPane3.setPreferredSize(new java.awt.Dimension(2153, 1502));
 
         jLabel1.setFont(new java.awt.Font("SansSerif", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(102, 0, 102));
@@ -129,6 +134,8 @@ public class AdminPage extends javax.swing.JFrame {
         jLabel7.setForeground(new java.awt.Color(102, 0, 102));
         jLabel7.setText("Poster URL");
 
+        txtMovieGenre1.addActionListener(this::txtMovieGenre1ActionPerformed);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -145,19 +152,17 @@ public class AdminPage extends javax.swing.JFrame {
                         .addGap(12, 12, 12)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(123, 123, 123)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel7))
+                .addGap(29, 29, 29)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(txtMovieRelease, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 391, Short.MAX_VALUE)
+                    .addComponent(txtPosterURL, javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(addMovies, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel7))
-                        .addGap(29, 29, 29)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtMovieRelease, javax.swing.GroupLayout.DEFAULT_SIZE, 268, Short.MAX_VALUE)
-                            .addComponent(txtMovieGenre)
-                            .addComponent(txtPosterURL, javax.swing.GroupLayout.Alignment.TRAILING))))
-                .addContainerGap(74, Short.MAX_VALUE))
+                    .addComponent(txtMovieGenre1, javax.swing.GroupLayout.Alignment.LEADING))
+                .addGap(49, 49, 49))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -168,21 +173,21 @@ public class AdminPage extends javax.swing.JFrame {
                     .addComponent(txtMovieTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel5)
                     .addComponent(txtMovieRelease, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(25, 25, 25)
+                .addGap(24, 24, 24)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel4)
-                            .addComponent(txtMovieGenre, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6))
-                        .addGap(18, 18, 18)
+                            .addComponent(jLabel6)
+                            .addComponent(txtMovieGenre1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtPosterURL, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel7)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-                .addComponent(addMovies, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                            .addComponent(jLabel7)
+                            .addComponent(txtPosterURL, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(35, 35, 35)
+                        .addComponent(addMovies, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(35, 35, 35))
         );
 
         adminMoviesTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -275,7 +280,7 @@ public class AdminPage extends javax.swing.JFrame {
                             .addComponent(txtShowDate, javax.swing.GroupLayout.DEFAULT_SIZE, 268, Short.MAX_VALUE)
                             .addComponent(txtShowPrice)))
                     .addComponent(addShows, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(85, Short.MAX_VALUE))
+                .addGap(49, 49, 49))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -292,9 +297,9 @@ public class AdminPage extends javax.swing.JFrame {
                     .addComponent(jLabel11)
                     .addComponent(txtShowPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtShowTime, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(33, 33, 33)
+                .addGap(35, 35, 35)
                 .addComponent(addShows, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(45, Short.MAX_VALUE))
+                .addGap(35, 35, 35))
         );
 
         jLabel15.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
@@ -353,7 +358,7 @@ public class AdminPage extends javax.swing.JFrame {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
+                .addGap(49, 49, 49)
                 .addComponent(jLabel13)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(txtSnack, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -363,12 +368,12 @@ public class AdminPage extends javax.swing.JFrame {
                 .addComponent(txtSnackPrice, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(addSnacks, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(41, 41, 41))
+                .addGap(49, 49, 49))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(29, 29, 29)
+                .addGap(35, 35, 35)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel13)
                     .addComponent(txtSnack, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -411,12 +416,34 @@ public class AdminPage extends javax.swing.JFrame {
         updateSnacksButton.setText("UPDATE");
         updateSnacksButton.addActionListener(this::updateSnacksButtonActionPerformed);
 
+        jButton1.setText("BACK TO LOGIN PAGE");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(86, 86, 86)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel15)
+                            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel16)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(jScrollPane5, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jScrollPane6, javax.swing.GroupLayout.DEFAULT_SIZE, 1056, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(adminDeleteSnack)
+                                    .addComponent(updateSnacksButton)
+                                    .addComponent(updateShowsButton)
+                                    .addComponent(adminDeleteShow)))
+                            .addComponent(jLabel18)
+                            .addComponent(jButton1)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(619, 619, 619)
                         .addComponent(jLabel1))
@@ -426,49 +453,21 @@ public class AdminPage extends javax.swing.JFrame {
                             .addComponent(jLabel2)
                             .addComponent(jLabel8)
                             .addComponent(jLabel9)
-                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1046, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(adminDeleteMovie)
-                                    .addComponent(updateMoviesButton))))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(86, 86, 86)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jLabel18)
-                        .addGap(1925, 1925, 1925))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jPanel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jScrollPane5))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(updateShowsButton)
-                            .addComponent(adminDeleteShow))
-                        .addGap(903, 903, 903))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel15)
-                            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel16)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 1056, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(adminDeleteSnack)
-                                    .addComponent(updateSnacksButton))))
-                        .addGap(0, 0, Short.MAX_VALUE))))
+                                    .addComponent(updateMoviesButton)))
+                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(0, 0, 0))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(29, 29, 29)
                 .addComponent(jLabel1)
-                .addGap(83, 83, 83)
+                .addGap(63, 63, 63)
                 .addComponent(jLabel2)
                 .addGap(18, 18, 18)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -481,11 +480,11 @@ public class AdminPage extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(adminDeleteMovie))
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(128, 128, 128)
+                .addGap(47, 47, 47)
                 .addComponent(jLabel9)
-                .addGap(36, 36, 36)
+                .addGap(18, 18, 18)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(90, 90, 90)
+                .addGap(47, 47, 47)
                 .addComponent(jLabel18)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -494,20 +493,22 @@ public class AdminPage extends javax.swing.JFrame {
                         .addComponent(updateShowsButton)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(adminDeleteShow)))
-                .addGap(36, 36, 36)
+                .addGap(47, 47, 47)
                 .addComponent(jLabel16)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(36, 36, 36)
+                .addGap(47, 47, 47)
                 .addComponent(jLabel15)
-                .addGap(38, 38, 38)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(updateSnacksButton)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(adminDeleteSnack)))
-                .addContainerGap(114, Short.MAX_VALUE))
+                .addGap(47, 47, 47)
+                .addComponent(jButton1)
+                .addContainerGap(33, Short.MAX_VALUE))
         );
 
         jScrollPane3.setViewportView(jPanel1);
@@ -516,7 +517,10 @@ public class AdminPage extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1468, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 1383, Short.MAX_VALUE)
+                .addGap(0, 0, 0))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -536,7 +540,7 @@ public class AdminPage extends javax.swing.JFrame {
 
     if (movieID.isEmpty() || showDate.isEmpty() || ticketPrice.isEmpty()) {
 
-        JOptionPane.showMessageDialog(this, "Please fill all fields.");
+        JOptionPane.showMessageDialog(this, "Please fill all fields.","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
         return;
     }
 
@@ -552,7 +556,7 @@ public class AdminPage extends javax.swing.JFrame {
 
         pst.executeUpdate();
         EmployeeFunctions.loadShows(adminShowsTable);
-        JOptionPane.showMessageDialog(this, "Show added successfully!");
+        JOptionPane.showMessageDialog(this, "Show added successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
 
     } catch (IllegalArgumentException e) {
         JOptionPane.showMessageDialog(this, "Enter date as yyyy-MM-dd and time as HH:mm:ss.");
@@ -585,7 +589,7 @@ public class AdminPage extends javax.swing.JFrame {
 
             pst.executeBatch();
 
-            JOptionPane.showMessageDialog(this, "Movies updated successfully!");
+            JOptionPane.showMessageDialog(this, "Movies updated successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
@@ -606,7 +610,7 @@ public class AdminPage extends javax.swing.JFrame {
         int confirm = JOptionPane.showConfirmDialog(
             this,
             "Are you sure you want to delete this movie?",
-            "Confirm Delete",
+            "J'Pura Scope",
             JOptionPane.YES_NO_OPTION
         );
 
@@ -619,7 +623,7 @@ public class AdminPage extends javax.swing.JFrame {
 
                 pst.setString(1, id);
                 pst.executeUpdate();
-                JOptionPane.showMessageDialog(this, "Movie deleted successfully!");
+                JOptionPane.showMessageDialog(this, "Movie deleted successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
                 EmployeeFunctions.loadMovies(adminMoviesTable);
 
             } catch (SQLException e) {
@@ -632,9 +636,10 @@ public class AdminPage extends javax.swing.JFrame {
 
         String movie = txtMovieTitle.getText();
         String releaseDate = txtMovieRelease.getText();
-        String genre = txtMovieGenre.getText();
+        String genre = txtMovieGenre1.getText();
         String description = txtMovieDescription.getText();
         String posterPath = txtPosterURL.getText();
+        System.out.println("Entered poster path: " + posterPath);
 
         String sql = "INSERT INTO movies (movie_name, release_date, genre, description, poster_path) VALUES (?, ?, ?, ?, ?)";
 
@@ -649,7 +654,7 @@ public class AdminPage extends javax.swing.JFrame {
 
             pst.executeUpdate();
 
-            JOptionPane.showMessageDialog(this, "Movie added successfully!");
+            JOptionPane.showMessageDialog(this, "Movie added successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
             EmployeeFunctions.loadMovies(adminMoviesTable);
 
         } catch (SQLException e) {
@@ -661,13 +666,13 @@ public class AdminPage extends javax.swing.JFrame {
         int selectedRow = adminShowsTable.getSelectedRow();
         
         if (selectedRow == -1){
-            JOptionPane.showMessageDialog(this, "Please select a show to delete.");
+            JOptionPane.showMessageDialog(this, "Please select a show to delete.","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
         int confirm = JOptionPane.showConfirmDialog(
             this,
             "Are you sure you want to delete this show?",
-            "Confirm Delete",
+            "J'Pura Scope",
             JOptionPane.YES_NO_OPTION
         );
         
@@ -682,7 +687,7 @@ public class AdminPage extends javax.swing.JFrame {
             
                 pst.setString(1, id);
                 pst.executeUpdate();
-                JOptionPane.showMessageDialog(this, "Show deleted successfully!");
+                JOptionPane.showMessageDialog(this, "Show deleted successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
                 EmployeeFunctions.loadShows(adminShowsTable);
             
             
@@ -702,7 +707,7 @@ public class AdminPage extends javax.swing.JFrame {
         String snackPrice = txtSnackPrice.getText();
         if (snackName.isEmpty() || snackPrice.isEmpty()) {
 
-        JOptionPane.showMessageDialog(this, "Please fill all fields.");
+        JOptionPane.showMessageDialog(this, "Please fill all fields.","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
         return;
         
     }
@@ -717,7 +722,7 @@ public class AdminPage extends javax.swing.JFrame {
                
                 pst.executeUpdate();
 
-                JOptionPane.showMessageDialog(this, "snack added successfully!");
+                JOptionPane.showMessageDialog(this, "snack added successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
                 EmployeeFunctions.loadSnacks(adminSnacksTable);
 
             } catch (SQLException e) {
@@ -730,14 +735,14 @@ public class AdminPage extends javax.swing.JFrame {
         int selectedRow = adminSnacksTable.getSelectedRow();
 
         if (selectedRow == -1){
-            JOptionPane.showMessageDialog(this, "Please select a snack to delete.");
+            JOptionPane.showMessageDialog(this, "Please select a snack to delete.","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
 
         int confirm = JOptionPane.showConfirmDialog(
             this,
             "Are you sure you want to delete this snack?",
-            "Confirm Delete",
+            "J'Pura Scope",
             JOptionPane.YES_NO_OPTION
         );
 
@@ -751,7 +756,7 @@ public class AdminPage extends javax.swing.JFrame {
                 pst.setString(1, id);
                 pst.executeUpdate();
                 EmployeeFunctions.loadSnacks(adminSnacksTable);
-                JOptionPane.showMessageDialog(this, "Snack deleted successfully!");
+                JOptionPane.showMessageDialog(this, "Snack deleted successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
 
             } catch (SQLException e){
                 JOptionPane.showMessageDialog(this, e.getMessage());
@@ -787,7 +792,7 @@ public class AdminPage extends javax.swing.JFrame {
 
             pst.executeBatch();
 
-            JOptionPane.showMessageDialog(this, "Shows updated successfully!");
+            JOptionPane.showMessageDialog(this, "Shows updated successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
@@ -819,13 +824,23 @@ public class AdminPage extends javax.swing.JFrame {
 
             pst.executeBatch();
 
-            JOptionPane.showMessageDialog(this, "Snacks updated successfully!");
+            JOptionPane.showMessageDialog(this, "Snacks updated successfully!","J'Pura Scope", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
         }
 
     }//GEN-LAST:event_updateSnacksButtonActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        LoginPage lg= new LoginPage();
+        lg.setVisible(true);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void txtMovieGenre1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMovieGenre1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtMovieGenre1ActionPerformed
         
     /**
      * @param args the command line arguments
@@ -866,6 +881,7 @@ public class AdminPage extends javax.swing.JFrame {
     private javax.swing.ButtonGroup buttonGroup3;
     private javax.swing.ButtonGroup buttonGroup4;
     private javax.swing.ButtonGroup buttonGroup5;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -894,7 +910,7 @@ public class AdminPage extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
     private javax.swing.JTextArea txtMovieDescription;
-    private javax.swing.JTextField txtMovieGenre;
+    private javax.swing.JTextField txtMovieGenre1;
     private javax.swing.JTextField txtMovieRelease;
     private javax.swing.JTextField txtMovieTitle;
     private javax.swing.JTextField txtPosterURL;

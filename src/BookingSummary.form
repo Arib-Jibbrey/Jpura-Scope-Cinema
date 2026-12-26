@@ -38,7 +38,7 @@
     <Container class="javax.swing.JPanel" name="pnlBookingSummary">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="33" green="0" red="0" type="rgb"/>
+          <Color blue="42" green="c" red="c" type="rgb"/>
         </Property>
       </Properties>
 
@@ -166,7 +166,9 @@
               <Color id="Text Cursor"/>
             </Property>
             <Property name="dragEnabled" type="boolean" value="true"/>
+            <Property name="focusable" type="boolean" value="false"/>
             <Property name="requestFocusEnabled" type="boolean" value="false"/>
+            <Property name="verifyInputWhenFocusTarget" type="boolean" value="false"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="lbl2">

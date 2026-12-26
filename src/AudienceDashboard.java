@@ -21,6 +21,7 @@ import java.awt.Image;
 public class AudienceDashboard extends javax.swing.JFrame {
     int[] movieIds = new int[4];
     
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AudienceDashboard.class.getName());
 
     /**
@@ -50,8 +51,13 @@ public class AudienceDashboard extends javax.swing.JFrame {
         while (rs.next() && i < 4) {
 
             String path = rs.getString("poster_path");
-            movieIds[i] = rs.getInt("movie_id");
+            System.out.println("Poster path: " + path);
 
+java.io.File file = new java.io.File(path);
+
+System.out.println("File exists: " + file.exists());
+            movieIds[i] = rs.getInt("movie_id");
+           
             ImageIcon icon = new ImageIcon(path);
             Image img = icon.getImage();
             posterLabels[i].setIcon(new ImageIcon(img));
@@ -62,9 +68,9 @@ public class AudienceDashboard extends javax.swing.JFrame {
     } catch (Exception e) {
         e.printStackTrace();
     }
-}
+    }
 
-private void loadMovieTable() {
+    private void loadMovieTable() {
 
     String sql = "SELECT movie_name, release_date, genre, description FROM movies";
 
@@ -96,7 +102,9 @@ private void loadMovieTable() {
     } catch (Exception e) {
         e.printStackTrace();
     }
-}
+    }
+    
+  
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -119,9 +127,11 @@ private void loadMovieTable() {
         pnlMovieList = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblMovieList = new javax.swing.JTable();
+        btnback = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("J'Pura Scope - NOW SHOWING");
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlLatestMovies.setBackground(new java.awt.Color(0, 0, 51));
@@ -237,12 +247,12 @@ private void loadMovieTable() {
                         .addComponent(pnlPoster3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(122, 122, 122)
                         .addComponent(pnlPoster4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(185, 185, Short.MAX_VALUE))
+                .addContainerGap(131, Short.MAX_VALUE))
         );
         pnlLatestMoviesLayout.setVerticalGroup(
             pnlLatestMoviesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlLatestMoviesLayout.createSequentialGroup()
-                .addGap(46, 46, 46)
+                .addContainerGap(52, Short.MAX_VALUE)
                 .addGroup(pnlLatestMoviesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(pnlPoster2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlLatestMoviesLayout.createSequentialGroup()
@@ -293,12 +303,20 @@ private void loadMovieTable() {
         });
         jScrollPane1.setViewportView(tblMovieList);
 
+        btnback.setBackground(new java.awt.Color(0, 0, 51));
+        btnback.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
+        btnback.setForeground(new java.awt.Color(204, 255, 255));
+        btnback.setText("<<");
+        btnback.addActionListener(this::btnbackActionPerformed);
+
         javax.swing.GroupLayout pnlMovieListLayout = new javax.swing.GroupLayout(pnlMovieList);
         pnlMovieList.setLayout(pnlMovieListLayout);
         pnlMovieListLayout.setHorizontalGroup(
             pnlMovieListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMovieListLayout.createSequentialGroup()
-                .addGap(112, 112, 112)
+                .addGap(38, 38, 38)
+                .addComponent(btnback, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1366, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(132, Short.MAX_VALUE))
         );
@@ -306,7 +324,9 @@ private void loadMovieTable() {
             pnlMovieListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMovieListLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlMovieListLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnback)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 355, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(109, Short.MAX_VALUE))
         );
 
@@ -319,7 +339,7 @@ private void loadMovieTable() {
         // TODO add your handling code here:
         ShowSelection ss = new ShowSelection(movieIds[0]);
         ss.setLocationRelativeTo(null);
-        ss.setVisible(true);
+        ss.setVisible(true);     
     }//GEN-LAST:event_lblPoster1MouseClicked
 
     private void lblPoster2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblPoster2MouseClicked
@@ -377,6 +397,12 @@ private void loadMovieTable() {
     }
     }//GEN-LAST:event_tblMovieListMouseClicked
 
+    private void btnbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnbackActionPerformed
+        // TODO add your handling code here:
+        LoginPage lg= new LoginPage();
+        lg.setVisible(true);
+    }//GEN-LAST:event_btnbackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -403,6 +429,7 @@ private void loadMovieTable() {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnback;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblLatestMovies;
     private javax.swing.JLabel lblPoster1;

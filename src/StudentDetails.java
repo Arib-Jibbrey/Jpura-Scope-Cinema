@@ -65,7 +65,7 @@ public class StudentDetails extends javax.swing.JFrame {
         setTitle("J'Pura Scope");
         setResizable(false);
 
-        pnlStudDetail.setBackground(new java.awt.Color(0, 0, 51));
+        pnlStudDetail.setBackground(new java.awt.Color(12, 12, 66));
 
         lblFN.setFont(new java.awt.Font("Segoe UI Emoji", 1, 14)); // NOI18N
         lblFN.setForeground(new java.awt.Color(153, 255, 255));

@@ -22,18 +22,18 @@ public class ShowSelection extends javax.swing.JFrame {
     public ShowSelection() {
     initComponents();
     
-}
+    }
 
-public ShowSelection(int movieId) {
+    public ShowSelection(int movieId) {
     initComponents();
     loadMovieTitle(movieId);
     loadShows(movieId);
-}
+    }
 
-ArrayList<Integer> showIds = new ArrayList<>();
+    ArrayList<Integer> showIds = new ArrayList<>();
 
-private void loadShows(int movieId) {
-
+    private void loadShows(int movieId) {
+        
     String sql = "SELECT show_id, show_date, show_time, price "
                + "FROM shows WHERE movie_id = ? ORDER BY show_date, show_time";
 
@@ -42,13 +42,14 @@ private void loadShows(int movieId) {
         PreparedStatement pst = con.prepareStatement(sql);
         pst.setInt(1, movieId);
         ResultSet rs = pst.executeQuery();
+  
 
         DefaultTableModel model =(DefaultTableModel) tblShows.getModel();
 
         model.setRowCount(0);
         showIds.clear();
 
-        while (rs.next()) {
+       while (rs.next()) {
 
             showIds.add(rs.getInt("show_id"));
 
@@ -64,9 +65,9 @@ private void loadShows(int movieId) {
     } catch (Exception e) {
         e.printStackTrace();
     }
-}
+    }
 
-private void loadMovieTitle(int movieId) {
+    private void loadMovieTitle(int movieId) {
 
     String sql = "SELECT movie_name FROM movies WHERE movie_id = ?";
 
@@ -86,7 +87,7 @@ private void loadMovieTitle(int movieId) {
     } catch (Exception e) {
         e.printStackTrace();
     }
-}
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -109,7 +110,7 @@ private void loadMovieTitle(int movieId) {
         setTitle("J'Pura Scope");
         setResizable(false);
 
-        pnlShowSelection.setBackground(new java.awt.Color(0, 0, 51));
+        pnlShowSelection.setBackground(new java.awt.Color(12, 12, 66));
         pnlShowSelection.setForeground(new java.awt.Color(0, 0, 51));
 
         lblShowSelection.setFont(new java.awt.Font("Sitka Text", 0, 24)); // NOI18N
@@ -120,7 +121,7 @@ private void loadMovieTitle(int movieId) {
         lblMovieTitle.setForeground(new java.awt.Color(153, 255, 255));
         lblMovieTitle.setText("MOVIE TITLE");
 
-        pnlShows.setBackground(new java.awt.Color(0, 0, 51));
+        pnlShows.setBackground(new java.awt.Color(12, 12, 66));
 
         tblShows.setBackground(new java.awt.Color(255, 228, 255));
         tblShows.setForeground(new java.awt.Color(0, 0, 51));

@@ -86,7 +86,7 @@ public class Snacks extends javax.swing.JFrame {
     } catch (Exception e) {
         e.printStackTrace();
     }
-}
+    }
 
     
     public void calculateSnackTotal() {
@@ -96,8 +96,9 @@ public class Snacks extends javax.swing.JFrame {
         total += Double.parseDouble(tblGrabSnacks.getValueAt(i, 2).toString());
    
     }     
-}
+    }
 
+    
     private double getTicketPrice() {
 
     double price = 0;
@@ -120,13 +121,14 @@ public class Snacks extends javax.swing.JFrame {
     return price;
     }
     
+    
     public void calculateTicketTotal() {
         
     double showPrice = getTicketPrice();
     int numberOfSeats = selectedSeats.size();
     totalTicketPrice = showPrice * numberOfSeats;
 
-}
+    }
     
     
     public void calculateTOTAL(){
@@ -157,7 +159,7 @@ public class Snacks extends javax.swing.JFrame {
         setTitle("J'Pura Scope ");
         setResizable(false);
 
-        pnlSnacks.setBackground(new java.awt.Color(0, 0, 51));
+        pnlSnacks.setBackground(new java.awt.Color(12, 12, 66));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI Emoji", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(153, 255, 255));
@@ -195,10 +197,12 @@ public class Snacks extends javax.swing.JFrame {
         cmbQuantity.addActionListener(this::cmbQuantityActionPerformed);
 
         btnADD.setBackground(new java.awt.Color(255, 204, 255));
+        btnADD.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnADD.setText("ADD");
         btnADD.addActionListener(this::btnADDActionPerformed);
 
         btnREMOVE.setBackground(new java.awt.Color(255, 204, 255));
+        btnREMOVE.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnREMOVE.setText("REMOVE");
         btnREMOVE.addActionListener(this::btnREMOVEActionPerformed);
 
@@ -244,7 +248,7 @@ public class Snacks extends javax.swing.JFrame {
                             .addComponent(btnADD)
                             .addComponent(btnREMOVE)
                             .addComponent(btnNXT))))
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addContainerGap(32, Short.MAX_VALUE))
         );
         pnlSnacksLayout.setVerticalGroup(
             pnlSnacksLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

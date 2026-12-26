@@ -35,11 +35,19 @@ public class BookingSummary extends javax.swing.JFrame {
     /**
      * Creates new form BookingSummary
      */
-     public BookingSummary(int customerId, int showId,String firstName, String lastName,
-        String regNo, String phoneNo,
-        double ticketTotal, double snackTotal,
-        double total, ArrayList<String> selectedSeats,
-        SeatSelection seatselection, DefaultTableModel model) {
+     public BookingSummary(
+            int customerId, 
+            int showId,
+            String firstName, 
+            String lastName,
+            String regNo, 
+            String phoneNo,
+            double ticketTotal, 
+            double snackTotal,
+            double total, 
+            ArrayList<String> selectedSeats,
+            SeatSelection seatselection, 
+            DefaultTableModel model) {
         
         
     initComponents();
@@ -119,7 +127,7 @@ public class BookingSummary extends javax.swing.JFrame {
         setTitle("J'Pura Scope");
         setResizable(false);
 
-        pnlBookingSummary.setBackground(new java.awt.Color(0, 0, 51));
+        pnlBookingSummary.setBackground(new java.awt.Color(12, 12, 66));
 
         lblbookingsummary.setFont(new java.awt.Font("Segoe UI Emoji", 1, 18)); // NOI18N
         lblbookingsummary.setForeground(new java.awt.Color(153, 255, 255));
@@ -141,7 +149,9 @@ public class BookingSummary extends javax.swing.JFrame {
         lbl1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lbl1.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
         lbl1.setDragEnabled(true);
+        lbl1.setFocusable(false);
         lbl1.setRequestFocusEnabled(false);
+        lbl1.setVerifyInputWhenFocusTarget(false);
 
         lbl2.setEditable(false);
         lbl2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -238,12 +248,12 @@ public class BookingSummary extends javax.swing.JFrame {
 
     private void btnConfirmBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmBookActionPerformed
         // TODO add your handling code here:
-   int choice = JOptionPane.showConfirmDialog(this,"Confirm Booking?", "Booking Confirmation",JOptionPane.YES_NO_OPTION);
+    int choice = JOptionPane.showConfirmDialog(this,"Confirm Booking?", "Booking Confirmation",JOptionPane.YES_NO_OPTION);
 
     if (choice != JOptionPane.YES_OPTION) {
         return;
     }
-String customerSQL = "INSERT INTO customerdetails "
+    String customerSQL = "INSERT INTO customerdetails "
             + "(first_name, last_name, reg_no, phone_num) "
             + "VALUES (?, ?, ?, ?)";
     String sql = "INSERT INTO bookings "
